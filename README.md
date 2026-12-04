@@ -18,7 +18,7 @@ The data can be viewed and graphed in real-time via Grafana, a visualization sui
 To use it, simply navigate to Grafana on any browser and choose the ` Logger ` dashboard. The amount of time graphed can be chosen at the top, as well as the refresh rate to check for new data points.
 
 The Pressure panel shows pressure as PR4 (orange) respectively. The name is given by the command name for the MKS Controller. At pressures far from vacuum, as in our case, the MicroPirani (PR1) sensor is quite inaccurate (thus PR4 usually matches PR2); therefore only the combined PR4 value was chosen to be displayed. <br>
-The Temperature panel also lists the three PT1000 resistances as PT2 (red), PT3 (yellow), and PT4 (orange), corresponding to the labels given in our test stand; they are ordered from deepest to shallowest in the stand ** *actually do this on setup* **.
+The Temperature panel also lists the three PT1000 resistances as PT2 (red), PT3 (yellow), and PT4 (orange), corresponding to the labels given in our test stand; they are ordered from deepest to shallowest in the stand.
 
 ## Prerequisites
 
@@ -117,7 +117,7 @@ It is assumed the three fixed resistors in the voltage dividers are equal and of
 ```cpp
  const float R_REF[3] = {500.0, 500.0, 500.0}; 
  ```
-On our circuits, the PT1000 are labelled as PT2, PT3, and PT4 and are connected, respectively, to pins A2(16), A5(19), A8(22) on the Teensy 4.1. Labels are present on the circuit inside the "Temperature Reader" box ** *actually label it* **.
+On our circuits, the PT1000 are labelled as PT2, PT3, and PT4 and are connected, respectively, to pins A2(16), A5(19), A8(22) on the Teensy 4.1. Labels are present on the circuit inside the "Temperature Reader" box.
 
 It is also assumed that the PT1000 have Callendar-Van Dusen coefficients corresponding to the IEC 60751 Standard (mainly that at 0°C the resistance is 1kΩ). If that is not the case and they need to be altered, one can do so in:
 ```cpp

@@ -1,6 +1,6 @@
 const int pins[3] = {A2, A5, A8}; //PT2(16), PT3(19), PT4(22)
 const float R_REF[3] = {492.9, 494.1, 498.0};   // use measured values for higher precision
-//const float R_REF[3] = {496.9, 499.3, 503.8};
+
 //PT1000 resistance to temperature conversion (Callendar-Van Dusen equation) ---------------
 const double R0 = 1000.0;          
 const double A = 3.9083e-3;

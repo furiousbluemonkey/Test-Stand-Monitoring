@@ -15,9 +15,9 @@ The data is printed to screen and saved in .csv files (pressure.csv and temperat
 For real-time monitoring, these files are uploaded to local web servers (127.0.0.1:8000/pressure.csv and 127.0.0.1:8001/temperature.csv respectively).
 
 The data can be viewed and graphed in real-time via Grafana, a visualization suite. The necessary dashboard and panels to view the data from the web server are included in the repository. <br>
-To use it, simply navigate to Grafana on any browser and choose the ` Logger ` dashboard. The amount of time graphed can be chosen at the top, as well as the refresh rate to check for new data points.
+To use it, simply navigate to Grafana on any browser and choose the `Logger` dashboard. The amount of time graphed can be chosen at the top, as well as the refresh rate to check for new data points.
 
-The Pressure panel shows pressure as PR4 (orange) respectively. The name is given by the command name for the MKS Controller. At pressures far from vacuum, as in our case, the MicroPirani (PR1) sensor is quite inaccurate (thus PR4 usually matches PR2); therefore only the combined PR4 value was chosen to be displayed. <br>
+The Pressure panel shows pressure as PR4 (orange). The name is given by the command name for the MKS Controller which combines measurements from both sensors. At pressures far from vacuum, as in our case, the MicroPirani (PR1) sensor is quite inaccurate (thus PR4 usually matches PR2, the Piezo sensor); therefore only the combined PR4 value was chosen to be displayed. <br>
 The Temperature panel also lists the three PT1000 resistances as PT2 (red), PT3 (yellow), and PT4 (orange), corresponding to the labels given in our test stand; they are ordered from deepest to shallowest in the stand.
 
 ## Prerequisites
@@ -25,25 +25,25 @@ The Temperature panel also lists the three PT1000 resistances as PT2 (red), PT3 
 
 ### Serial
 
-pySerial must be installed to read and communicate with the two sensors. Once python is installed (virtual environment if needed) simply run ` pip install pyserial `.
+pySerial must be installed to read and communicate with the two sensors. Install with `pip install pyserial`.
 
 ### Connecting Teensy and MKS Controller
 
-Plug in both, then find the correct ports. Make sure the port name is right for each sensor!
+Plug in both, then find the correct ports. Make sure the port name is right for each sensor, then write them in the correct location, as explained below in the `Configuration` section.
 
 #### Linux
-To see a list of plugged in devices run ` ls -l /dev/serial/by-id/ `; use that serial id after `/dev/serial/by-id/`(e.g. /dev/serial/by-id/usb-Teensyduino_USB_Serial_12345670-if00).<br>
-If permission to read the ports is denied, make sure your user is added to the `dialout`group.
+To see a list of plugged in devices run `ls -l /dev/serial/by-id/`. The returned id must be written after `/dev/serial/by-id/` (e.g. /dev/serial/by-id/usb-Teensyduino_USB_Serial_12345670-if00).<br>
+If permission to read the ports is denied, make sure your user is added to the `dialout` group.
 
 #### macOS
-To see a list of plugged in devices run `  ls /dev/cu.* `. The two sensors should be distinguishable by type (e.g. teensy /dev/cu.usbmodem165136901 and MKS /dev/cu.usbserial-14210) 
+To see a list of plugged in devices run `ls /dev/cu.*`. The two sensors should be distinguishable by type (e.g. teensy /dev/cu.usbmodem165136901 and MKS /dev/cu.usbserial-14210) .
 
 #### Windows
-Navigate to Device Manager > Ports (COM & LPT) and two will be listed (e.g. COM3 and COM6)
+Navigate to Device Manager > Ports (COM & LPT) and two will be listed (e.g. COM3 and COM6).
 
 ### Grafana
-The structure of the visual graphing is in ` dashboards/logger.json `, taking data from the local web servers chosen in ` logger/logger.py `.
-To use Grafana it must be installed, along with the Infinity plugin, and then configured so it can read its instructions (` grafana/provisioning `). This process has been streamlined with custom made scripts (`grafana/setup`) for each OS, to make sure Grafana has the correct path to read the necessary files. This method has not been tested with other Grafana projects open, name/UID conflicts may arise.  <br>
+The structure of the visual graphing is in `dashboards/logger.json`, taking data from the local web servers chosen in `logger/logger.py`.
+To use Grafana it must be installed, along with the Infinity plugin, and then configured so it can read its instructions (`grafana/provisioning`). This process has been streamlined with custom made scripts (`grafana/setup`) for each OS, to make sure Grafana has the correct path to read the necessary files. This method has not been tested with other Grafana projects open, name/UID conflicts may arise.  <br>
 Grafana is used through the local webserver on port 3000, which must be free (necessary condition to use the setup scrips).
 
 #### Linux
@@ -51,13 +51,12 @@ After cloning the repository and navigating to it, run:
 ```bash
 bash grafana/setup/setup-linux.sh
 ```
-If using `sudo` requires a password, input it.
-
+which should work for both Debian and Red Hat. <br>
 To check successful installation:
 ```bash
 sudo systemctl status grafana-server
 ```
-which should return ` active(running)`.
+which should return `active(running)`.
 
 Visit [Grafana](http://localhost:3000/d/adkpsps) to view the graphs. On first installation, sign in with the default `admin`/`admin` credentials and change the password when prompted.
 
@@ -72,9 +71,9 @@ Then open a new terminal window and run `grafana-start`; it might take a few mom
 Visit [Grafana](http://localhost:3000/d/adkpsps) to view the graphs. On first installation, sign in with the default `admin`/`admin` credentials and change the password when prompted.
 
 #### Windows
-Download the official [Grafana Windows](https://grafana.com/grafana/download?edition=oss&platform=windows) version and extract to a directory such as `C:\Grafana`. Make sure `\bin\grafana.exe` and `\conf` exist.
+Download the official [Grafana Windows](https://grafana.com/grafana/download?edition=oss&platform=windows) version and extract to a directory such as `C:\Program Files\GrafanaLabs\grafana`. Make sure `\bin\grafana.exe` and `\conf` exist.
 
-Open PowerShell and clone the repository, navigate to it, and run (open PowerShell as an administrator if needed):
+Open PowerShell (as an administrator if needed) and clone the repository, navigate to it, and run:
 ```bash
 powershell -ExecutionPolicy Bypass -File .\grafana\setup\setup-windows.ps1 -GrafanaHome "C:\Program Files\GrafanaLabs\grafana"
 ```
@@ -91,7 +90,7 @@ Visit [Grafana](http://localhost:3000/d/adkpsps) to view the graphs. On first in
 
 ## Configuration
 
-To ensure functioning, one must write the correct ports in which the Teensy and MKS Controller are plugged in trough ` logger.py `. <br>
+To ensure functioning, one must write the correct ports in which the Teensy and MKS Controller are plugged in trough `logger.py`. <br>
 The port names have to be written here:
 ```python
 PORT_TEENSY = "/dev/cu.usbmodem165136901" # teensy port
@@ -99,7 +98,7 @@ PORT_TRANS = "/dev/cu.usbserial-14210" #mks trans (controller) port
 ```
 In the example they are shown as macOS ports; simply replace the path.
 
-The only readily configurable setting is the measurement interval, and it is controlled through ` logger.py `. <br>
+The only readily configurable setting is the measurement interval, and it is controlled through `logger.py`. <br>
 The setting is in seconds:
 ```python
 INTERVAL = 10
@@ -113,11 +112,11 @@ Teensy 4.1 stores its script (` temperature_query.ino `) in memory and starts ru
 If one needs to alter its functioning, as per the cases below, the modified script must be reuploaded to the Teensy through Arduino IDE.
 
 #### Resistances
-It is assumed the three fixed resistors in the voltage dividers are equal and of (nominal) value `500 Ω`. In case, their value can be modified (a measured value gives a higher precision PT100 resistance value) in:
+It is assumed the three fixed resistors in the voltage dividers are equal and of (nominal) value `500 Ω`. To obtain a higher precision reading, their value can be modified with a measured resistance in:
 ```cpp
  const float R_REF[3] = {500.0, 500.0, 500.0}; 
  ```
-On our circuits, the PT1000 are labelled as PT2, PT3, and PT4 and are connected, respectively, to pins A2(16), A5(19), A8(22) on the Teensy 4.1. Labels are present on the circuit inside the "Temperature Reader" box.
+In our circuit, the PT1000 are labelled as PT2, PT3, and PT4 and are connected, respectively, to pins A2(16), A5(19), A8(22) on the Teensy 4.1. Labels are present on the circuit inside the "Temperature Reader" box.
 
 It is also assumed that the PT1000 have Callendar-Van Dusen coefficients corresponding to the IEC 60751 Standard (mainly that at 0°C the resistance is 1kΩ). If that is not the case and they need to be altered, one can do so in:
 ```cpp
@@ -130,13 +129,13 @@ const double C = -4.183e-12;
 
 #### Queries
 Four queries are accepted by the Teensy 4.1:
-* ` READ\n`: outputs the computed temperature for the three PT1000. It is the only one used in ` logger.py `.
-*  `READ_RESISTANCE\n`: outputs the resistance of the three PT1000. 
-* ` READ_VOLTAGE\n`: outputs the voltage leaving each of the three voltage dividers.
-* ` ID?\n `: prints out `Teensy PT1000 reader` as a sanity check one is talking to the right port.
+* `READ\n`: outputs the computed temperature for the three PT1000. It is the only one used in `logger.py`.
+* `READ_RESISTANCE\n`: outputs the resistance of the three PT1000. 
+* `READ_VOLTAGE\n`: outputs the voltage leaving each of the three voltage dividers.
+* `ID?\n `: prints out `Teensy PT1000 reader` as a sanity check one is talking to the right port. <br>
 Otherwise an `ERR: unknown command` error is thrown out.
 
-One can modify `logger.py` to output resistance or voltage instead of the computed temperature, simply by replacing the `READ\n`command with one from the selection above:
+Therefore `logger.py` can be modified to output resistance or voltage instead of the computed temperature, simply by replacing the `READ\n`command with one from the selection above:
 ```python
 def query_temp(ser):
     ser.reset_input_buffer() #clear buffer
@@ -145,6 +144,7 @@ def query_temp(ser):
     PT2, PT3, PT4 = map(float, reply.split(","))
     return PT2, PT3, PT4
 ```
+This can be useful for troubleshooting.
 
 ## Output Structure
 
@@ -152,26 +152,26 @@ def query_temp(ser):
 Each measurement is printed to screen as two lines (one for temperature, one for pressure). Each line shows the time and measured values, as explained in the Overview section. For easier reading, the pressure values are in brackets, while temperatures are not. <br>
 For example:
 ```bash
-12:21:54 23.4 23.8 22.5
+12:21:54 23.2 23.5 22.7
 12:21:55 [1018.0]
 ```
-The temperatures are given in degrees Celsius; their small deviations are due to using the same values for the Callendar-Van Dusen coefficients for all three PT1000. <br>
+The temperatures are given in degrees Celsius; their small deviations are due to using the same values for the Callendar-Van Dusen coefficients for all three PT1000, and possible unaccounted for parasite resistances in the circuit. <br>
 The MicroPirani sensor is quite ineffective around atmospheric pressure (it is meant for vacuums), therefore the measured value is practically given by the Piezo sensor, although it is supposed to be a combined value calculated by the MKS Controller.
 
 ### CSV files
 Two .csv files (pressure.csv and temperature.csv) are created to store data points, placed within a folder (~/TestStand_logger, operating system-independent). <br>
 Each measurement is stored as Date-Time(UTC)-Measurements. <br>
 For example:
- ` 2026-10-22T09:43:03.436306+00:00, 1018.0`
+ `2026-10-22T09:43:03.436306+00:00, 1018.0`
 
 ### Grafana
-On a browser, navigate to `localhost:3000/d/adkpsps` which should open Grafana to the correct dashboard, displaying the Pressure and Temperature panels. Make sure you have started running ` logger.py ` with both sensors plugged in. The amount of time graphed can be selected on the top. Refresh to see new data points, or set an automatic refresh rate. <br>
+On a browser, navigate to `localhost:3000/d/adkpsps` which should open Grafana to the correct dashboard, displaying the Pressure and Temperature panels. Make sure you have started running `logger.py` with both sensors plugged in. The amount of time graphed can be selected on the top. Refresh to see new data points, or set an automatic refresh rate. <br>
 For any other information, refer to the previous parts of this README.
 
 ## Troubleshooting
 
 ### MKS Controller Not Responding
-If the MKS Controller is not responding, navigate within its interface to ` Setup > Communication ` and then manually reset ` Controller Adress ` to 253, `Controller Baud rate` to 9600 and ` Interface ` to RS232, even if those values are already set. It should now work.<br>
+If the MKS Controller is not responding (`bad reply ' '`), navigate within its interface to `Setup > Communication` and then manually reset `Controller Adress` to 253, `Controller Baud Rate` to 9600 and `Interface` to RS232, even if those values are already set. It should now work.<br>
 Sometimes a bad reply `@253NAK160;FF`is returned (for some reason the Controller randomly does not recognize the query). If that is the case try manually sending the command `@253PR3?;FF`to the MKS Controller, which should "warm up" the connection. The commented out line `#vals = [query_pres(ser, c) for c in ("PR3","PR4")]` in `logger.py`also does the same thing, use it if needed.
 
 ### Permission Error/Port Occupied
